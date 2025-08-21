@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>RED X Casino Alpha 0.5.1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 🔑 Регистрация -->
+  <div id="scene-register" class="scene">
+    <h1>RED X</h1>
+    <h2>Регистрация</h2>
+    <input type="text" id="reg-username" placeholder="Логин">
+    <input type="password" id="reg-password" placeholder="Пароль">
+    <button onclick="register()">Войти</button>
+  </div>
+
+  <!-- 🏠 Лобби -->
+  <div id="scene-lobby" class="scene hidden">
+    <header>
+      <div class="logo"><img src="logo.png" alt="RED X"></div>
+      <div class="user-info" onclick="openWallet()">
+        <span>👤</span>
+        <span id="balance">0</span>
+        <img src="coin.png" class="coin">
+      </div>
+    </header>
+
+    <div class="games">
+      <div class="game-card" onclick="showScene('slots')">
+        <img src="slot.png" alt="Slots">
+        <p>Слоты</p>
+      </div>
+      <div class="game-card" onclick="showScene('roulette')">
+        <img src="roulette.png" alt="Roulette">
+        <p>Рулетка</p>
+      </div>
+      <div class="game-card" onclick="showScene('mines')">
+        <img src="mine.png" alt="Mines">
+        <p>Сапёр</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎰 Слоты -->
+  <div id="scene-slots" class="scene hidden">
+    <h2>Слоты</h2>
+    <div id="slots-area">
+      <div class="slot-reel" id="reel1">🍒</div>
+      <div class="slot-reel" id="reel2">🍋</div>
+      <div class="slot-reel" id="reel3">⭐</div>
+    </div>
+    <button onclick="spinSlots()">Крутить</button>
+    <button onclick="showScene('lobby')">Назад</button>
+  </div>
+
+  <!-- 🎡 Рулетка -->
+  <div id="scene-roulette" class="scene hidden">
+    <h2>Рулетка</h2>
+    <canvas id="rouletteCanvas" width="300" height="300"></canvas>
+    <div id="rouletteResult"></div>
+    <button onclick="spinRoulette()">Крутить</button>
+    <button onclick="showScene('lobby')">Назад</button>
+  </div>
+
+  <!-- 💣 Сапёр -->
+  <div id="scene-mines" class="scene hidden">
+    <h2>Сапёр</h2>
+    <div id="mines-grid"></div>
+    <button onclick="startMines()">Новая игра</button>
+    <button onclick="showScene('lobby')">Назад</button>
+  </div>
+
+  <!-- 💰 Модалка -->
+  <div id="modal" class="modal hidden" onclick="if(event.target===this) closeModal()">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeModal()">✖</span>
+      <h3 id="modal-title">Пополнить</h3>
+      <input type="number" id="modal-amount" placeholder="Введите сумму">
+      <button id="modal-confirm">Подтвердить</button>
+    </div>
+  </div>
+
+  <!-- 📌 Футер -->
+  <footer>
+    © RED X 2025 | Alpha 0.5.1 | Тех.Подержка: +7 965 385-21-21
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+/* === Общие стили === */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #0d0d0d;
+  color: white;
+  text-align: center;
+}
+
+h1, h2 {
+  color: #ff1e56;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  background: #ff1e56;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #ff4d6d;
+}
+
+/* === Сцены === */
+.scene {
+  display: none;
+  padding: 20px;
+}
+
+.scene.active,
+.scene:not(.hidden) {
+  display: block;
+}
+
+/* === Шапка === */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111;
+  padding: 10px 20px;
+}
+
+header .logo img {
+  height: 40px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  background: #1e1e1e;
+  padding: 5px 10px;
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+.user-info:hover {
+  transform: scale(1.05);
+  background: #222;
+}
+
+.coin {
+  width: 18px;
+  height: 18px;
+}
+
+/* === Игры в лобби === */
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+  margin: 30px auto;
+  max-width: 600px;
+}
+
+.game-card {
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 15px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.game-card img {
+  width: 80px;
+  height: 80px;
+}
+
+.game-card:hover {
+  transform: scale(1.05);
+  background: #222;
+}
+
+/* === Слоты === */
+#slots-area {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.slot-reel {
+  width: 60px;
+  height: 60px;
+  font-size: 40px;
+  background: #1a1a1a;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinning {
+  animation: spin 0.2s infinite linear;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* === Рулетка === */
+#rouletteCanvas {
+  background: #1a1a1a;
+  border-radius: 50%;
+  margin: 20px auto;
+  display: block;
+}
+
+/* === Сапёр === */
+#mines-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 50px);
+  gap: 5px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+#mines-grid div {
+  width: 50px;
+  height: 50px;
+  background: #1a1a1a;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#mines-grid div:hover {
+  background: #222;
+}
+
+/* === Модалка === */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  width: 300px;
+  position: relative;
+}
+
+.modal-content input {
+  width: 90%;
+  padding: 8px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* ❌ крестик закрытия */
+.modal-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  cursor: pointer;
+  color: #ff1e56;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.modal-close:hover {
+  color: white;
+}
+
+/* === Футер === */
+footer {
+  margin-top: 40px;
+  padding: 15px;
+  background: #111;
+  color: #888;
+  font-size: 14px;
+  text-align: center;
+}
